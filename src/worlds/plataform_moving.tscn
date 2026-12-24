@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bcmx8fvrafqa5"]
+
+[ext_resource type="Texture2D" uid="uid://bm3ahfeij1ywn" path="res://src/Assets/environment/Props/platform-long.png" id="1_q22k1"]
+[ext_resource type="Script" uid="uid://btyk362228di5" path="res://src/scripts/PlataformMoving.cs" id="1_qx6m0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyvws"]
+size = Vector2(32, 18)
+
+[node name="plataform_moving" type="AnimatableBody2D" unique_id=1448129705]
+collision_mask = 2
+script = ExtResource("1_qx6m0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1578271220]
+texture = ExtResource("1_q22k1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=616527602]
+shape = SubResource("RectangleShape2D_gyvws")
+one_way_collision = true
+debug_color = Color(0.6910819, 0.28835157, 1, 0.41960785)
