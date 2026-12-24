@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# .NET build artifacts
+.mono/
+bin/
+obj/
