@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://d2swfyos6ix6u"]
+
+[ext_resource type="Texture2D" uid="uid://cf3h5k7lmh6x7" path="res://src/Assets/Characters/Opossum/spritesheet.png" id="1_ajod3"]
+[ext_resource type="Script" uid="uid://b0aihhe8rnh6a" path="res://src/scripts/Shank.cs" id="1_geqso"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh41n"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(0, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0dxd"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(36, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewnyk"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(72, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbom1"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(108, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0rtf"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(144, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rdkq"]
+atlas = ExtResource("1_ajod3")
+region = Rect2(180, 0, 36, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5q7ft"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh41n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0dxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewnyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbom1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0rtf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rdkq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gyvws"]
+
+[node name="shank" type="CharacterBody2D" unique_id=1013934679]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_geqso")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1492090821]
+sprite_frames = SubResource("SpriteFrames_5q7ft")
+autoplay = "default"
+frame_progress = 0.6362112
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976585143]
+position = Vector2(-6, 2)
+shape = SubResource("CircleShape2D_gyvws")
+
+[node name="Timer" type="Timer" parent="." unique_id=897881212]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="OnTimerTimeout"]
