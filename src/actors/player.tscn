@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cxruhth1nsrpp"]
+
+[ext_resource type="Script" uid="uid://dc8kefr5mwrfy" path="res://src/scripts/Player.cs" id="1_1oxso"]
+[ext_resource type="Texture2D" uid="uid://dfgghxo4w2idi" path="res://src/Assets/Characters/Foxy/idle/sprites/f-01.png" id="2_1e0ww"]
+[ext_resource type="Texture2D" uid="uid://c05u2hcu6ddlx" path="res://src/Assets/Characters/Foxy/hurt/sprites/f-01.png" id="2_ayell"]
+[ext_resource type="Texture2D" uid="uid://pa4hurgnvooy" path="res://src/Assets/Characters/Foxy/idle/sprites/f-02.png" id="3_d8py6"]
+[ext_resource type="Texture2D" uid="uid://bdvp67nl6page" path="res://src/Assets/Characters/Foxy/hurt/sprites/f-02.png" id="3_md4e6"]
+[ext_resource type="Texture2D" uid="uid://bwuwp54rwikpf" path="res://src/Assets/Characters/Foxy/Hurt2/sprites/f-01.png" id="4_2bg44"]
+[ext_resource type="Texture2D" uid="uid://csuna68w4e64m" path="res://src/Assets/Characters/Foxy/idle/sprites/f-03.png" id="4_l3h4q"]
+[ext_resource type="Texture2D" uid="uid://8oc7anex7651" path="res://src/Assets/Characters/Foxy/idle/sprites/f-04.png" id="5_urqtb"]
+[ext_resource type="Texture2D" uid="uid://bxeju6nnvc0vb" path="res://src/Assets/Characters/Foxy/run/sprites/f-01.png" id="6_8bs0b"]
+[ext_resource type="Texture2D" uid="uid://c6k6lsixws1u0" path="res://src/Assets/Characters/Foxy/run/sprites/f-02.png" id="7_uticr"]
+[ext_resource type="Texture2D" uid="uid://bpauxond1hncs" path="res://src/Assets/Characters/Foxy/run/sprites/f-03.png" id="8_qnob4"]
+[ext_resource type="Texture2D" uid="uid://d17o62thjudmk" path="res://src/Assets/Characters/Foxy/jump/sprites/f-01.png" id="9_ggk0d"]
+[ext_resource type="Texture2D" uid="uid://7wd77swga4lt" path="res://src/Assets/Characters/Foxy/run/sprites/f-04.png" id="9_olup0"]
+[ext_resource type="Texture2D" uid="uid://c1x8y6122ggb2" path="res://src/Assets/Characters/Foxy/jump/sprites/f-02.png" id="10_efmj6"]
+[ext_resource type="Texture2D" uid="uid://dlbndabq4o87l" path="res://src/Assets/Characters/Foxy/run/sprites/f-05.png" id="10_l81xe"]
+[ext_resource type="Texture2D" uid="uid://ct8aayweqxokb" path="res://src/Assets/Characters/Foxy/run/sprites/f-06.png" id="11_ayell"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gyvws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ayell")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_md4e6")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2bg44")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1e0ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d8py6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l3h4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_urqtb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ggk0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_efmj6")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_8bs0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uticr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qnob4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_olup0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l81xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ayell")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5q7ft"]
+radius = 7.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1835986276]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_1oxso")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1311682710]
+texture_filter = 1
+position = Vector2(-15, -32)
+sprite_frames = SubResource("SpriteFrames_gyvws")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878535710]
+position = Vector2(1, -12)
+shape = SubResource("CapsuleShape2D_5q7ft")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=745153772]
+remote_path = NodePath("../../Camera2D")
