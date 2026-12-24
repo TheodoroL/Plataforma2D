@@ -4,12 +4,16 @@ using Plataforma2D;
 
 public partial class Player : CharacterBody2D
 {
+    [Export]
+    public int Health { get; set; } = 3;
+
     private const float Speed = 300.0f;
     private const float JumpVelocity = -400.0f;
     private const float Acceletion = 1500f;
     private const float Pricion = 2000f;
-    private RemoteTransform2D _remoteTransform;
     
+    private RemoteTransform2D _remoteTransform;
+    private int _health;
     private EnumState _state = EnumState.IDLE;
     private AnimatedSprite2D _anim;
 
@@ -24,12 +28,15 @@ public partial class Player : CharacterBody2D
     
     public override void _Ready()
     {
+        _health = Health;
         _anim =  GetNode<AnimatedSprite2D>("AnimatedSprite2D");
         _remoteTransform = GetNodeOrNull<RemoteTransform2D>("RemoteTransform2D");
-
+       
+        
         var camera = GetTree().GetFirstNodeInGroup("main_camera");
         if (_remoteTransform is not null && camera is not null)
             _remoteTransform.RemotePath = camera.GetPath();
+        
     }
 
     public override void _PhysicsProcess(double delta)
@@ -73,5 +80,20 @@ public partial class Player : CharacterBody2D
 
     public void PlayStateAnimations()=>
         _anim.Play(_animationsMap[_state]);
-    
+
+
+    public void OnHitBoxRegistered(Hurtbox area)
+    {
+        
+        var velocity = Velocity;
+        if(Velocity.Y > 0) velocity.Y = JumpVelocity;
+        
+        Velocity = velocity;
+    }
+
+    public void DamagedReceived(int amount, Vector2 knockback)
+    {
+        _health-=amount;
+        if(knockback != Vector2.Zero) Velocity = knockback;
+    }
 }

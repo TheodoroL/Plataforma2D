@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cf3h5k7lmh6x7" path="res://src/Assets/Characters/Opossum/spritesheet.png" id="1_ajod3"]
 [ext_resource type="Script" uid="uid://b0aihhe8rnh6a" path="res://src/scripts/Shank.cs" id="1_geqso"]
+[ext_resource type="PackedScene" uid="uid://b5mcwc5ekwukl" path="res://src/actors/hitbox.tscn" id="3_ggnpf"]
+[ext_resource type="PackedScene" uid="uid://c0oitmhhv0h5s" path="res://src/actors/hurtbox.tscn" id="4_8te2a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kh41n"]
 atlas = ExtResource("1_ajod3")
@@ -55,6 +57,12 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gyvws"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyvws"]
+size = Vector2(29, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5q7ft"]
+size = Vector2(23, 4.5)
+
 [node name="shank" type="CharacterBody2D" unique_id=1013934679]
 collision_layer = 4
 collision_mask = 3
@@ -66,10 +74,26 @@ autoplay = "default"
 frame_progress = 0.6362112
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976585143]
+visible = false
 position = Vector2(-6, 2)
 shape = SubResource("CircleShape2D_gyvws")
 
 [node name="Timer" type="Timer" parent="." unique_id=897881212]
 autostart = true
 
+[node name="Hitbox" parent="." unique_id=377015904 instance=ExtResource("3_ggnpf")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2034356923]
+position = Vector2(-4.5, 4.5)
+shape = SubResource("RectangleShape2D_gyvws")
+debug_color = Color(0.15985161, 0.63857293, 0.2656517, 0.41960785)
+
+[node name="hurtbox" parent="." unique_id=1490448439 instance=ExtResource("4_8te2a")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=2027057319]
+position = Vector2(-5.5, -3.75)
+shape = SubResource("RectangleShape2D_5q7ft")
+debug_color = Color(0.9725291, 0.110215984, 0.323272, 0.41960785)
+
 [connection signal="timeout" from="Timer" to="." method="OnTimerTimeout"]
+[connection signal="DamagedReceived" from="hurtbox" to="." method="DamagedReceived"]
