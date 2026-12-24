@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://j3phenvb2wcb"]
+
+[ext_resource type="Script" uid="uid://b6sm4elnvwcwd" path="res://src/scripts/Item.cs" id="1_c72q8"]
+[ext_resource type="Texture2D" uid="uid://dxdhsjr2kjuds" path="res://src/Assets/Misc/Sunnyland FX/Sprites/item-feedback/item-feedback-1.png" id="2_1qna1"]
+[ext_resource type="Texture2D" uid="uid://dc4hrvn8bnyy8" path="res://src/Assets/Misc/Sunnyland FX/Sprites/item-feedback/item-feedback-2.png" id="3_gf4hi"]
+[ext_resource type="Texture2D" uid="uid://dn2wguapvibyy" path="res://src/Assets/Misc/Sunnyland FX/Sprites/item-feedback/item-feedback-3.png" id="4_2hshm"]
+[ext_resource type="Texture2D" uid="uid://blvxk2m007eau" path="res://src/Assets/Misc/Sunnyland FX/Sprites/item-feedback/item-feedback-4.png" id="5_ldqwc"]
+[ext_resource type="Texture2D" uid="uid://ced85ut5ncfbb" path="res://src/Assets/Misc/Sunnyland items/Sprites/gem/gem-1.png" id="6_mt5yx"]
+[ext_resource type="Texture2D" uid="uid://bvt5b3w54oar8" path="res://src/Assets/Misc/Sunnyland items/Sprites/gem/gem-2.png" id="7_xj7kc"]
+[ext_resource type="Texture2D" uid="uid://vvt6c473vnmy" path="res://src/Assets/Misc/Sunnyland items/Sprites/gem/gem-3.png" id="8_5m77u"]
+[ext_resource type="Texture2D" uid="uid://cmx0mk1s4a6qs" path="res://src/Assets/Misc/Sunnyland items/Sprites/gem/gem-4.png" id="9_r7fbv"]
+[ext_resource type="Texture2D" uid="uid://olrc0nq2kf" path="res://src/Assets/Misc/Sunnyland items/Sprites/gem/gem-5.png" id="10_sciid"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gyvws"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gyvws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1qna1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gf4hi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2hshm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ldqwc")
+}],
+"loop": 0,
+"name": &"collect",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mt5yx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xj7kc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5m77u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r7fbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_sciid")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="item2" type="Area2D" unique_id=1740780114]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_c72q8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1239967133]
+shape = SubResource("CircleShape2D_gyvws")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=614282541]
+sprite_frames = SubResource("SpriteFrames_gyvws")
+autoplay = "default"
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="animation_finished" from="anim" to="." method="AnimationFinished"]
